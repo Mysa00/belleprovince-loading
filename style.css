@@ -1,0 +1,135 @@
+/* Belle Province RP : écran de chargement
+   Écrit pour marcher autant dans le vieux moteur de Gmod (Awesomium)
+   que dans le nouveau (Chromium) : pas de flexbox, préfixes -webkit-. */
+
+html, body {
+    margin: 0; padding: 0; width: 100%; height: 100%;
+    overflow: hidden;
+    background: #060b18;
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: #f0f4fa;
+    -webkit-user-select: none;
+    cursor: default;
+}
+
+#ciel, #neige { position: absolute; left: 0; top: 0; }
+#voile {
+    position: absolute; left: 0; top: 0; right: 0; bottom: 0;
+    background: -webkit-radial-gradient(50% 45%, ellipse cover, rgba(0,0,0,0) 40%, rgba(2,6,16,0.65) 100%);
+    background: radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 40%, rgba(2,6,16,0.65) 100%);
+}
+
+/* La scène fait 1920 x 1080 ; le script la met à l'échelle de l'écran */
+#scene {
+    position: absolute; left: 0; top: 0;
+    width: 1920px; height: 1080px;
+    -webkit-transform-origin: 0 0;
+    transform-origin: 0 0;
+}
+
+/* ---------- Haut ---------- */
+#haut { position: absolute; left: 120px; right: 120px; top: 44px; height: 48px; }
+#marque { position: absolute; left: 0; top: 0; line-height: 48px; font-size: 22px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; color: #dfe7f5; }
+#marque img { width: 34px; height: 34px; vertical-align: middle; margin: -6px 12px 0 0; opacity: 0.95; }
+#meteo { position: absolute; right: 0; top: 0; line-height: 48px; font-size: 22px; color: #a0acc4; text-align: right; }
+#heure { font-weight: 800; color: #f0f4fa; font-size: 26px; margin-right: 18px; }
+#temp { }
+
+/* ---------- Logo ---------- */
+#logoBloc { position: absolute; left: 150px; top: 170px; width: 470px; height: 470px; }
+#halo {
+    position: absolute; left: -30px; top: -30px; width: 530px; height: 530px;
+    border-radius: 265px;
+    background: -webkit-radial-gradient(50% 50%, circle closest-side, rgba(64,140,255,0.45) 0%, rgba(0,61,165,0.18) 60%, rgba(0,61,165,0) 100%);
+    background: radial-gradient(circle closest-side at 50% 50%, rgba(64,140,255,0.45) 0%, rgba(0,61,165,0.18) 60%, rgba(0,61,165,0) 100%);
+    -webkit-animation: respire 5s ease-in-out infinite;
+    animation: respire 5s ease-in-out infinite;
+}
+#logo {
+    position: absolute; left: 0; top: 0; width: 470px; height: 470px;
+    border-radius: 235px;
+    box-shadow: 0 0 0 5px rgba(255,255,255,0.10), 0 18px 60px rgba(0,0,0,0.6);
+    -webkit-animation: flotte 6s ease-in-out infinite;
+    animation: flotte 6s ease-in-out infinite;
+}
+@-webkit-keyframes respire { 0%,100% { opacity: 0.65; } 50% { opacity: 1; } }
+@keyframes respire { 0%,100% { opacity: 0.65; } 50% { opacity: 1; } }
+@-webkit-keyframes flotte { 0%,100% { -webkit-transform: translateY(0); } 50% { -webkit-transform: translateY(-8px); } }
+@keyframes flotte { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+/* ---------- Accueil ---------- */
+#accueil { position: absolute; left: 700px; top: 205px; width: 1100px; }
+#bienvenue { font-size: 64px; font-weight: 800; line-height: 1.05; text-shadow: 0 3px 14px rgba(0,0,0,0.6); }
+#ville { color: #6aa0ff; }
+#sousTitre { margin-top: 14px; font-size: 26px; color: #c3cde0; letter-spacing: 1px; text-shadow: 0 2px 8px rgba(0,0,0,0.6); }
+
+#infos { margin-top: 34px; height: 84px; }
+.info {
+    float: left; margin-right: 18px; padding: 12px 26px 12px 22px; height: 58px;
+    background: rgba(22,34,62,0.82);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-left: 4px solid #003da5;
+    border-radius: 10px;
+}
+.etiquette { font-size: 15px; text-transform: uppercase; letter-spacing: 2px; color: #a0acc4; }
+.valeur { font-size: 25px; font-weight: 700; margin-top: 3px; color: #f0f4fa; }
+
+/* Panneau commun : même look que le HUD et le F4 */
+.panneau {
+    position: absolute;
+    background: rgba(10,18,38,0.88);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 14px;
+    box-shadow: 0 16px 50px rgba(0,0,0,0.45);
+}
+.accent { position: absolute; left: 10px; top: 18px; bottom: 18px; width: 5px; border-radius: 3px; background: #003da5; }
+
+#astuceBloc { left: 0; top: 285px; width: 1040px; height: 190px; }
+#astuceTitre { position: absolute; left: 38px; top: 24px; font-size: 18px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; color: #6aa0ff; }
+#astuceTitre img { width: 24px; height: 24px; vertical-align: middle; margin: -5px 10px 0 0; }
+#astuce {
+    position: absolute; left: 38px; right: 40px; top: 66px;
+    font-size: 27px; line-height: 1.38; color: #f0f4fa;
+    -webkit-transition: opacity 0.6s ease; transition: opacity 0.6s ease;
+}
+#points { position: absolute; right: 30px; top: 30px; }
+#points span { display: inline-block; width: 8px; height: 8px; margin-left: 6px; border-radius: 4px; background: rgba(255,255,255,0.18); }
+#points span.actif { background: #408cff; }
+
+/* ---------- Chargement ---------- */
+#chargement { left: 150px; top: 840px; width: 1620px; height: 150px; }
+#ligneStatut { position: absolute; left: 40px; right: 40px; top: 22px; height: 36px; font-size: 26px; font-weight: 700; }
+#statut { position: absolute; left: 0; top: 0; right: 160px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#pourcent { position: absolute; right: 0; top: 0; color: #76ce80; font-size: 28px; font-weight: 800; }
+#barre {
+    position: absolute; left: 40px; right: 40px; top: 70px; height: 20px;
+    background: rgba(255,255,255,0.08); border-radius: 10px; overflow: hidden;
+}
+#barreRemplie {
+    position: relative; height: 100%; width: 0%; border-radius: 10px; overflow: hidden;
+    background: -webkit-linear-gradient(left, #003da5 0%, #408cff 100%);
+    background: linear-gradient(to right, #003da5 0%, #408cff 100%);
+    -webkit-transition: width 0.5s ease; transition: width 0.5s ease;
+}
+#barreRemplie.attente {
+    width: 100% !important;
+    background: -webkit-linear-gradient(left, rgba(0,61,165,0.25) 0%, rgba(64,140,255,0.55) 50%, rgba(0,61,165,0.25) 100%);
+    background: linear-gradient(to right, rgba(0,61,165,0.25) 0%, rgba(64,140,255,0.55) 50%, rgba(0,61,165,0.25) 100%);
+}
+#reflet {
+    position: absolute; top: 0; left: -40%; width: 30%; height: 100%;
+    background: -webkit-linear-gradient(left, rgba(255,255,255,0) 0%, rgba(255,255,255,0.35) 50%, rgba(255,255,255,0) 100%);
+    background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.35) 50%, rgba(255,255,255,0) 100%);
+    -webkit-animation: reflet 2.2s linear infinite;
+    animation: reflet 2.2s linear infinite;
+}
+@-webkit-keyframes reflet { 0% { left: -40%; } 100% { left: 110%; } }
+@keyframes reflet { 0% { left: -40%; } 100% { left: 110%; } }
+#ligneFichier { position: absolute; left: 40px; right: 40px; top: 104px; height: 28px; font-size: 19px; color: #a0acc4; }
+#fichier { position: absolute; left: 0; top: 0; right: 320px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#compte { position: absolute; right: 0; top: 0; }
+
+/* ---------- Pied ---------- */
+#pied { position: absolute; right: 150px; top: 1006px; font-size: 18px; color: #a0acc4; text-align: right; }
+#discord { font-weight: 700; color: #c3cde0; }
+#musiqueIcone { margin-left: 18px; }

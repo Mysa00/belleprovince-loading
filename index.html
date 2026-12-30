@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Belle Province RP</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="ciel"></canvas>
+<canvas id="neige"></canvas>
+<div id="voile"></div>
+
+<div id="scene">
+    <div id="haut">
+        <div id="marque"><img src="images/fleurdelys.png" alt=""><span id="marqueNom">Belle Province RP</span></div>
+        <div id="meteo"><span id="heure">--:--</span><span id="temp"></span></div>
+    </div>
+
+    <div id="logoBloc">
+        <div id="halo"></div>
+        <img id="logo" src="images/logo.png" alt="Belle Province RP">
+    </div>
+
+    <div id="accueil">
+        <div id="bienvenue">Bienvenue à <span id="ville">Saint-Glinglin</span></div>
+        <div id="sousTitre">QC · Add-ons Custom · 100 % Québécois</div>
+        <div id="infos">
+            <div class="info"><div class="etiquette">Carte</div><div class="valeur" id="infoCarte">…</div></div>
+            <div class="info"><div class="etiquette">Mode de jeu</div><div class="valeur" id="infoMode">DarkRP</div></div>
+            <div class="info"><div class="etiquette">Places</div><div class="valeur" id="infoPlaces">…</div></div>
+        </div>
+
+        <div id="astuceBloc" class="panneau">
+            <div class="accent"></div>
+            <div id="astuceTitre"><img src="images/fleurdelys.png" alt="">Le savais-tu ?</div>
+            <div id="astuce"></div>
+            <div id="points"></div>
+        </div>
+    </div>
+
+    <div id="chargement" class="panneau">
+        <div class="accent"></div>
+        <div id="ligneStatut">
+            <span id="statut">Connexion au serveur…</span>
+            <span id="pourcent"></span>
+        </div>
+        <div id="barre"><div id="barreRemplie"><div id="reflet"></div></div></div>
+        <div id="ligneFichier">
+            <span id="fichier"></span>
+            <span id="compte"></span>
+        </div>
+    </div>
+
+    <div id="pied"><span id="discord"></span><span id="musiqueIcone"></span></div>
+</div>
+
+<audio id="musique" loop preload="auto"></audio>
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
