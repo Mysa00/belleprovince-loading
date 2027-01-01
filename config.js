@@ -7,7 +7,7 @@ var BP_CONFIG = {
     // Le nom en gros et la ligne en dessous
     nomServeur: "Belle Province RP",
     sousTitre:  "QC · Add-ons Custom · 100 % Québécois",
-    ville:      "Saint-Glinglin",
+    ville:      "Saint-Bougon",
 
     // Lien Discord affiché en bas à droite (laisse "" pour le cacher).
     // Ce n'est pas un bouton : les joueurs ne peuvent pas cliquer pendant le chargement.
@@ -47,7 +47,7 @@ var BP_CONFIG = {
         "NLR : après ta mort, tu oublies ce qui s'est passé pis tu retournes pas sur les lieux pendant 5 minutes.",
         "Le hors-RP se fait avec // dans le chat.",
         "Pas de RDM, pas de VDM : on tue pas pis on écrase pas sans raison RP.",
-        "L'hiver est rude à Saint-Glinglin : le Déneigeur gagne sa vie à ouvrir les rues.",
+        "L'hiver est rude à Saint-Bougon : le Déneigeur gagne sa vie à ouvrir les rues.",
         "Appuie sur Tab pour voir les joueurs connectés."
     ]
 };
